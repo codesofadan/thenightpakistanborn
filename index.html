@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Night Pakistan Was Born — 14 August 1947</title>
+<meta name="description" content="A scroll-driven telling of the midnight Pakistan was born — 14 August 1947.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%2301411C%22/><text x=%2250%22 y=%2268%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22%23F7F5EF%22>%E2%98%AA</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&family=Inter:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- film grain overlay, always on top, purely decorative -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- scroll progress rail -->
+<div class="progress-rail" aria-hidden="true"><div class="progress-rail__fill" id="progressFill"></div></div>
+
+<button class="sound-toggle" id="soundToggle" aria-label="Toggle sound" aria-pressed="false">
+  <span class="sound-toggle__icon" id="soundIcon">&#128264;</span>
+</button>
+
+<!-- gate / tap-to-begin screen -->
+<div class="gate" id="gate">
+  <div class="gate__inner">
+    <p class="gate__eyebrow">14 August 1947</p>
+    <h1 class="gate__title">The Night<br>Pakistan Was Born</h1>
+    <button class="gate__btn" id="gateBtn">
+      <span>Begin</span>
+    </button>
+    <p class="gate__hint">best experienced with sound, scrolled slowly</p>
+  </div>
+</div>
+
+<main id="main" aria-hidden="true">
+
+  <!-- 1. HERO / COUNTDOWN -->
+  <section id="hero" class="section section--hero">
+    <div class="hero__pin">
+      <div class="hero__stars" aria-hidden="true"></div>
+      <p class="hero__nastaliq" aria-hidden="true">پاکستان</p>
+      <p class="hero__eyebrow">13 August, 1947</p>
+      <h1 class="hero__title">The minute before<br>everything changed.</h1>
+      <div class="hero__clock" role="timer" aria-live="off">
+        <span id="clockTime">11:58</span><span class="hero__colon">:</span><span id="clockSec">00</span>
+      </div>
+      <p class="hero__scrollcue">scroll, slowly<span class="hero__arrow">&#8595;</span></p>
+    </div>
+  </section>
+
+  <!-- midnight flash overlay, JS-triggered, not a scroll section -->
+  <div class="flash" id="flash" aria-hidden="true"></div>
+
+  <!-- 2. MAP SPLIT -->
+  <section id="mapSplit" class="section section--map">
+    <div class="map__pin">
+      <p class="eyebrow eyebrow--light" id="mapEyebrow">12:00 AM &middot; 14 August 1947</p>
+      <h2 class="map__title" id="mapTitle">One nation.<br>Two countries.</h2>
+
+      <svg class="map__svg" id="mapSvg" viewBox="0 0 700 900" xmlns="http://www.w3.org/2000/svg" aria-label="Map of the subcontinent splitting into Pakistan and India, true to their real geographic outlines">
+        <g id="piecePk" class="piece piece--pk">
+          <path d="M295.52,233.85 L305.63,240.76 L309.68,252.15 L332.19,258.15 L318.97,270.6 L303.72,272.8 L282.95,269.19 L276.24,275.58 L281.09,288.57 L285.85,298.59 L296.89,305.91 L285.22,314.49 L285.43,325.05 L272.15,339.92 L263.56,354.96 L249.25,370.5 L233.35,369.37 L218.27,384.91 L227.23,391.57 L228.79,402.97 L236.48,410.49 L239.19,423.21 L209.07,423.18 L199.96,433.06 L189.92,429.32 L185.84,418.66 L175.26,407.38 L150.05,410.16 L127.81,410.44 L108.53,412.52 L113.69,395.3 L133.43,387.64 L132.3,380.82 L125.75,378.42 L125.37,365.37 L112.29,358.85 L106.78,349.9 L100,342.1 L122.94,349.67 L136.63,347.45 L144.81,349.34 L147.58,346.09 L157.11,347.4 L174.9,341.23 L175.38,328.62 L183.01,320.23 L193.2,320.26 L194.7,316.11 L205.16,314.18 L210.22,315.56 L215.57,311.39 L214.82,302.49 L220.63,293.55 L229.34,289.8 L223.96,279.99 L236.98,280.45 L240.75,275.12 L240.18,269.42 L246.99,263.2 L245.43,255.82 L242.19,249.54 L250.19,243.09 L264.88,239.97 L280.59,238.25 L287.55,235.52 L295.52,233.85 Z"/>
+          <text x="217" y="340" class="piece__label">PAKISTAN</text>
+        </g>
+        <g id="pieceIn" class="piece piece--in">
+          <path d="M332.19,258.15 L346.9,275.52 L345.52,287.61 L350.96,295.19 L350.52,302.76 L340.69,300.77 L344.53,317.1 L357.98,326.49 L377,336.85 L368.32,343.58 L363,357.44 L376.26,363.05 L389.17,370.32 L407.02,378.63 L425.79,380.55 L433.68,388.09 L444.26,389.5 L460.72,392.96 L472.12,392.71 L473.69,386.85 L471.89,377.43 L472.95,371.04 L481.29,367.93 L482.44,379.6 L482.74,382.57 L495.18,388.19 L503.78,385.88 L515.34,386.87 L526.51,386.43 L527.47,377.33 L521.9,372.6 L532.94,370.74 L545.4,359.72 L561.17,350.28 L572.65,353.92 L582.41,347.68 L588.83,356.9 L584.21,363.12 L598.97,365.34 L600,370.96 L595.2,373.67 L596.32,382.79 L586.54,380.11 L568.82,390.36 L569.24,398.84 L561.68,411.27 L560.99,418.49 L554.89,430.71 L544.19,427.33 L543.66,442.67 L540.56,447.72 L542.01,454.01 L535.26,457.53 L528.05,434.02 L524.27,434.07 L522.03,443.54 L514.54,435.86 L518.76,427.42 L524.89,426.57 L531.2,414.02 L523.31,411.49 L510.61,411.71 L497.59,409.68 L496.38,399.37 L489.85,398.64 L479,392.24 L474.17,402.29 L484.05,410.14 L475.49,415.66 L472.45,421.06 L480.88,425.03 L478.55,433.97 L483.29,445.11 L485.42,457.32 L483.46,462.73 L474.15,462.54 L457.28,465.62 L458.06,476.77 L450.76,485.54 L431.06,495.51 L415.74,512.95 L405.45,522.3 L391.81,532 L391.79,538.82 L384.96,542.47 L372.63,547.78 L366.24,548.56 L362.14,559.87 L364.99,579.14 L365.71,591.44 L359.91,605.52 L359.85,630.7 L352.77,631.42 L346.54,642.72 L350.7,647.61 L338.22,651.81 L333.61,661.89 L328.12,666.15 L315.16,652.31 L308.82,631.55 L303.57,616.6 L298.78,609.59 L291.5,595.36 L288.11,576.82 L285.74,567.56 L273.29,547.21 L267.62,518.48 L263.53,499.52 L263.57,481.57 L260.92,467.69 L241,476.56 L231.35,474.78 L213.47,456.82 L220.05,451.46 L216.01,445.64 L199.96,433.06 L209.07,423.18 L239.19,423.21 L236.48,410.49 L228.79,402.97 L227.23,391.57 L218.27,384.91 L233.35,369.37 L249.25,370.5 L263.56,354.96 L272.15,339.92 L285.43,325.05 L285.22,314.49 L296.89,305.91 L285.85,298.59 L281.09,288.57 L276.24,275.58 L282.95,269.19 L303.72,272.8 L318.97,270.6 L332.19,258.15 Z"/>
+          <text x="356" y="444" class="piece__label">INDIA</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 3. JINNAH VIDEO -->
+  <section id="jinnahVideo" class="section section--video">
+    <div class="video-frame" id="videoFrame" data-video-id="XVvQ5n0W3mE">
+      <img class="video-frame__poster" loading="lazy" src="https://i.ytimg.com/vi/XVvQ5n0W3mE/maxresdefault.jpg" alt="">
+      <div class="video-frame__vignette" aria-hidden="true"></div>
+      <div class="video-frame__yt" id="ytTarget"></div>
+      <button class="video-frame__play" id="videoPlayBtn" aria-label="Play video">
+        <svg viewBox="0 0 24 24" width="26" height="26" class="icon-play"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        <svg viewBox="0 0 24 24" width="26" height="26" class="icon-pause" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- 4. TIMELINE (horizontal pinned scroll — the crux of the story) -->
+  <section id="timeline" class="section section--timeline-h">
+    <div class="timeline-h__intro">
+      <p class="eyebrow eyebrow--light">Hour by Hour</p>
+      <h2 class="section__title section__title--light">The night, as it happened.</h2>
+      <p class="timeline-h__hint">keep scrolling &#8594;</p>
+    </div>
+    <div class="timeline-h__pinwrap" id="timelinePinwrap">
+      <div class="timeline-h__track" id="timelineTrack"><!-- JS rendered from timeline-data.js --></div>
+      <div class="timeline-h__progress" id="timelineProgress"><!-- JS rendered --></div>
+    </div>
+  </section>
+
+  <!-- 5. THE MAN BEHIND THE VISION -->
+  <section id="vision" class="section section--vision">
+    <p class="eyebrow eyebrow--light">The Man Behind the Vision</p>
+    <h2 class="section__title section__title--light">Muhammad Ali Jinnah</h2>
+    <p class="vision__quote">&ldquo;You are free; free to go to your temples, free to go to your mosques or to any other place of worship.&rdquo;</p>
+    <p class="vision__quote-cred">&mdash; Address to the Constituent Assembly, 11 August 1947</p>
+    <div class="vision__milestones" id="milestones"><!-- JS rendered --></div>
+  </section>
+
+  <!-- 6. SACRIFICE / REFLECTION -->
+  <section id="sacrifice" class="section section--sacrifice">
+    <div class="sacrifice__flag sacrifice__flag--left" id="flagLeft" aria-hidden="true"></div>
+    <div class="sacrifice__flag sacrifice__flag--right" id="flagRight" aria-hidden="true"></div>
+    <div class="sacrifice__content">
+      <p class="eyebrow eyebrow--light">What It Cost</p>
+      <p class="sacrifice__stat-line" id="sacrificeStatLine"><!-- JS rendered --></p>
+      <p class="sacrifice__line" id="sacrificeLine1">They sacrificed everything for this flag.</p>
+      <p class="sacrifice__line" id="sacrificeLine2">What have <em>you</em> sacrificed today &mdash; to deserve it?</p>
+    </div>
+  </section>
+
+  <!-- 7. CLOSING -->
+  <section id="closing" class="section section--closing">
+    <div class="flag-bloom" aria-hidden="true">
+      <span class="flag-bloom__star">&#9733;</span>
+    </div>
+    <p class="closing__line">Pakistan Zindabad.</p>
+    <p class="closing__sub">14 August 1947 &mdash; <span id="year"></span></p>
+    <footer class="footer">Made in remembrance, for 14 August.</footer>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
